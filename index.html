@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المقاول المستقل | خدمات المقاولات العامة والتشطيب</title>
+    
+    <!-- استدعاء خط Cairo من خطوط جوجل -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- استدعاء مكتبة Tailwind CSS عبر الـ CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- استدعاء مكتبة FontAwesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- إعدادات مخصصة لـ Tailwind لتناسب الهوية البصرية (أزرق داكن وذهبي) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            800: '#1e40af',
+                            900: '#1e1b4b',
+                            950: '#0f172a', // الأزرق الداكن الفاخر
+                        },
+                        accent: {
+                            500: '#d97706', // الذهبي المعتدل
+                            600: '#b45309', // الذهبي الداكن للـ Hover
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        /* تأثيرات تنقل مخصصة ومريحة للعين */
+        .blur-nav {
+            background-color: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-accent-500 selection:text-white">
+
+    <!-- ============================================= -->
+    <!-- بداية شريط التنقل (Navbar) -->
+    <!-- ============================================= -->
+    <nav class="blur-nav fixed top-0 left-0 right-0 z-50 border-b border-slate-800 text-white transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- الشعار / الاسم التجاري -->
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <div class="bg-accent-500 p-2.5 rounded-lg text-slate-950 font-bold text-xl shadow-lg shadow-accent-500/20">
+                        <i class="fa-solid fa-helmet-safety"></i>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-xl tracking-wide block">المقاول المستقل</span>
+                        <span class="text-xs text-slate-400 block -mt-1">أعمال المقاولات العامة والترميم</span>
+                    </div>
+                </div>
+
+                <!-- روابط التنقل للشاشات الكبيرة -->
+                <div class="hidden md:flex items-center gap-8 font-medium">
+                    <a href="#hero" class="hover:text-accent-500 transition-colors duration-200">الرئيسية</a>
+                    <a href="#services" class="hover:text-accent-500 transition-colors duration-200">خدماتنا</a>
+                    <a href="#portfolio" class="hover:text-accent-500 transition-colors duration-200">أعمالنا</a>
+                    <a href="#contact" class="hover:text-accent-500 transition-colors duration-200">تواصل معنا</a>
+                </div>
+
+                <!-- زر طلب الخدمة السريع (شاشات كبيرة) -->
+                <div class="hidden md:block">
+                    <a href="#contact" class="bg-accent-500 hover:bg-accent-600 text-slate-950 font-bold px-5 py-2.5 rounded-lg transition-all duration-200 shadow-md transform hover:-translate-y-0.5">
+                        <i class="fa-solid fa-paper-plane ml-2"></i>اطلب خدمة الآن
+                    </a>
+                </div>
+
+                <!-- زر القائمة للجوال -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-slate-300 hover:text-white focus:outline-none p-2 rounded-md transition-colors" aria-label="قائمة التنقل">
+                        <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- القائمة المنسدلة للجوال -->
+        <div id="mobile-menu" class="hidden md:hidden bg-primary-950/98 border-t border-slate-800 animate-fadeIn">
+            <div class="px-4 pt-3 pb-6 space-y-3 font-medium">
+                <a href="#hero" class="block px-3 py-2.5 rounded-md hover:bg-slate-800 hover:text-accent-500 transition-all">الرئيسية</a>
+                <a href="#services" class="block px-3 py-2.5 rounded-md hover:bg-slate-800 hover:text-accent-500 transition-all">خدماتنا</a>
+                <a href="#portfolio" class="block px-3 py-2.5 rounded-md hover:bg-slate-800 hover:text-accent-500 transition-all">أعمالنا</a>
+                <a href="#contact" class="block px-3 py-2.5 rounded-md hover:bg-slate-800 hover:text-accent-500 transition-all">تواصل معنا</a>
+                <div class="pt-4 border-t border-slate-800">
+                    <a href="https://wa.me/966539167059" target="_blank" class="flex items-center justify-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-lg transition-all text-center">
+                        <i class="fa-brands fa-whatsapp ml-2 text-xl"></i>تواصل عبر واتساب مباشر
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- نهاية شريط التنقل -->
+
+
+    <!-- ============================================= -->
+    <!-- بداية القسم الرئيسي (Hero Section) -->
+    <!-- ============================================= -->
+    <section id="hero" class="relative pt-32 pb-20 md:pt-48 md:pb-36 bg-primary-950 text-white overflow-hidden flex items-center">
+        <!-- خفية فنية وخلفية صور مدمجة بتعتيم احترافي لراحة العين -->
+        <div class="absolute inset-0 z-0 opacity-25 mix-blend-overlay">
+            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=1920" alt="خلفية بناء ومقاولات" class="w-full h-full object-cover">
+        </div>
+        <!-- تأثير تدرج لوني ناعم -->
+        <div class="absolute inset-0 bg-gradient-to-b from-primary-950/50 via-primary-950 to-slate-50 z-0 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="text-center max-w-3xl mx-auto">
+                
+                <!-- وسم تعريفي صغير -->
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-800/80 text-accent-500 text-sm font-semibold mb-6 border border-slate-700">
+                    <span class="w-2 h-2 rounded-full bg-accent-500 animate-pulse"></span>
+                    خبرة واحترافية في التنفيذ
+                </span>
+
+                <!-- العنوان الرئيسي الكبير -->
+                <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-tight sm:leading-snug md:leading-tight mb-6">
+                    مقاول عام مستقل لتنفيذ كافه <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent-500 to-amber-400">أعمال المقاولات</span> والتشطيب
+                </h1>
+
+                <!-- الوصف الفرعي المقنع -->
+                <p class="text-base sm:text-lg md:text-xl text-slate-300 mb-10 leading-relaxed font-light">
+                    نحول مخططاتكم الهندسية إلى واقع ملموس بأعلى معايير الجودة والكفاءة. متخصصون في أعمال البناء، الترميم، التوسعة، والتشطيبات الفاخرة تحت إشراف دقيق وبأسعار مدروسة.
+                </p>
+
+                <!-- أزرار اتخاذ الإجراء (CTA) -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#contact" class="w-full sm:w-auto bg-accent-500 hover:bg-accent-600 text-slate-950 font-bold text-lg px-8 py-4 rounded-xl transition-all duration-300 shadow-xl shadow-accent-500/10 transform hover:-translate-y-1 text-center">
+                        <i class="fa-solid fa-file-signature ml-2"></i>اطلب خدمة الآن
+                    </a>
+                    <a href="#services" class="w-full sm:w-auto bg-slate-800/80 hover:bg-slate-700 text-white font-medium text-lg px-8 py-4 rounded-xl transition-all duration-300 border border-slate-700 hover:border-slate-500 text-center">
+                        اكتشف خدماتنا
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- نهاية القسم الرئيسي -->
+
+
+    <!-- ============================================= -->
+    <!-- بداية قسم خدماتنا (Services Section) -->
+    <!-- ============================================= -->
+    <section id="services" class="py-20 bg-slate-50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- عنوان القسم الرئيسي -->
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-primary-950 mb-4 relative inline-block">
+                    خدماتنا المتميزة
+                    <span class="block w-16 h-1 bg-accent-500 mx-auto mt-3 rounded-full"></span>
+                </h2>
+                <p class="text-slate-600 font-medium text-sm sm:text-base mt-2">
+                    نقدم حزمة متكاملة من خدمات المقاولات والإنشاءات والتشطيبات بجودة لا تساوم ومواعيد دقيقة.
+                </p>
+            </div>
+
+            <!-- شبكة عرض الخدمات (Cards Grid) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- الخدمة الأولى: أعمال البناء والعظم -->
+                <div class="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-primary-50 text-primary-800 text-2xl flex items-center justify-center mb-6 group-hover:bg-accent-500 group-hover:text-slate-950 transition-colors duration-300">
+                            <i class="fa-solid fa-trowel-bricks"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-primary-950 mb-3">أعمال البناء والعظم</h3>
+                        <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                            تنفيذ كافة أعمال المباني والإنشاءات الخرسانية، بناء الملاحق، والمجالس الخارجية، والفيلات السكنية من التأسيس حتى تسليم العظم بدقة هندسية عالية.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-50 flex items-center text-accent-500 font-semibold text-sm group-hover:text-primary-800 transition-colors">
+                        <span>اطلب الخدمة الآن</span>
+                        <i class="fa-solid fa-arrow-left mr-2 transform group-hover:-translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- الخدمة الثانية: الترميم والتجديد -->
+                <div class="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-primary-50 text-primary-800 text-2xl flex items-center justify-center mb-6 group-hover:bg-accent-500 group-hover:text-slate-950 transition-colors duration-300">
+                            <i class="fa-solid fa-hammer"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-primary-950 mb-3">الترميم والصيانة العامة</h3>
+                        <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                            إعادة تأهيل وتجديد المباني القديمة، معالجة التشققات الهيكلية وتصدعات الجدران، وتوسعة المساحات القائمة مع ضمان السلامة الإنشائية للمبنى.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-50 flex items-center text-accent-500 font-semibold text-sm group-hover:text-primary-800 transition-colors">
+                        <span>اطلب الخدمة الآن</span>
+                        <i class="fa-solid fa-arrow-left mr-2 transform group-hover:-translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- الخدمة الثالثة: التشطيبات والديكور -->
+                <div class="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-primary-50 text-primary-800 text-2xl flex items-center justify-center mb-6 group-hover:bg-accent-500 group-hover:text-slate-950 transition-colors duration-300">
+                            <i class="fa-solid fa-paint-roller"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-primary-950 mb-3">التشطيبات الفاخرة (Turnkey)</h3>
+                        <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                            تنفيذ أعمال اللياسة، الدهانات الداخلية والخارجية (البروفايل)، تركيب الأرضيات والبورسلان، وأعمال الديكورات الجبسية والأسقف المستعارة بلمسة عصرية.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-50 flex items-center text-accent-500 font-semibold text-sm group-hover:text-primary-800 transition-colors">
+                        <span>اطلب الخدمة الآن</span>
+                        <i class="fa-solid fa-arrow-left mr-2 transform group-hover:-translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- الخدمة الرابعة: العزل المائي والحراري -->
+                <div class="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-primary-50 text-primary-800 text-2xl flex items-center justify-center mb-6 group-hover:bg-accent-500 group-hover:text-slate-950 transition-colors duration-300">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-primary-950 mb-3">أعمال العزل المتكامل</h3>
+                        <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                            حماية المباني والأسطح من تسربات مياه الأمطار والرطوبة، وتطبيق أفضل أنظمة العزل الحراري المعتمدة لتقليل استهلاك الطاقة الكهربائية وحفظ كفاءة المبنى.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-50 flex items-center text-accent-500 font-semibold text-sm group-hover:text-primary-800 transition-colors">
+                        <span>اطلب الخدمة الآن</span>
+                        <i class="fa-solid fa-arrow-left mr-2 transform group-hover:-translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- الخدمة الخامسة: أعمال السباكة والكهرباء -->
+                <div class="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-primary-50 text-primary-800 text-2xl flex items-center justify-center mb-6 group-hover:bg-accent-500 group-hover:text-slate-950 transition-colors duration-300">
+                            <i class="fa-solid fa-plug-circle-bolt"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-primary-950 mb-3">تأسيس وتمديد الشبكات</h3>
+                        <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                            تأسيس شبكات ومرافق السباكة والكهرباء وفقاً للكود السعودي للمباني، وتمديد الكابلات واستكشاف وتصليح جميع أنواع الأعطال تحت إشراف فني محترف.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-50 flex items-center text-accent-500 font-semibold text-sm group-hover:text-primary-800 transition-colors">
+                        <span>اطلب الخدمة الآن</span>
+                        <i class="fa-solid fa-arrow-left mr-2 transform group-hover:-translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- الخدمة السادسة: الهدم وإزالة الأنقاض -->
+                <div class="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-primary-50 text-primary-800 text-2xl flex items-center justify-center mb-6 group-hover:bg-accent-500 group-hover:text-slate-950 transition-colors duration-300">
+                            <i class="fa-solid fa-truck-pickup"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-primary-950 mb-3">الهدم والتهيئة والتسوية</h3>
+                        <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                            القيام بأعمال الهدم الآمن للمباني والجدران المراد إزالتها، ترحيل المخلفات والأنقاض للمقالب العمومية، وتهيئة وتجهيز الأرضيات لعمليات البناء الفورية.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-50 flex items-center text-accent-500 font-semibold text-sm group-hover:text-primary-800 transition-colors">
+                        <span>اطلب الخدمة الآن</span>
+                        <i class="fa-solid fa-arrow-left mr-2 transform group-hover:-translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- نهاية قسم خدماتنا -->
+
+
+    <!-- ============================================= -->
+    <!-- بداية قسم معرض الأعمال (Portfolio Section) -->
+    <!-- ============================================= -->
+    <section id="portfolio" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- عنوان القسم الرئيسي المعرض -->
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-primary-950 mb-4 relative inline-block">
+                    معرض المشاريع والأعمال
+                    <span class="block w-16 h-1 bg-accent-500 mx-auto mt-3 rounded-full"></span>
+                </h2>
+                <p class="text-slate-600 font-medium text-sm sm:text-base mt-2">
+                    نعتز باستعراض نماذج من مشاريعنا المنجزة التي تعكس هويتنا وتبرز دقة العمل واهتمامنا بالتفاصيل.
+                </p>
+            </div>
+
+            <!-- شبكة عرض الصور والمشاريع (Grid System) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- المشروع الأول -->
+                <div class="group relative overflow-hidden rounded-2xl bg-slate-900 shadow-md">
+                    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=600" alt="بناء فيلا مودرن" class="w-full h-72 object-cover object-center group-hover:scale-110 transition-transform duration-500 opacity-90 group-hover:opacity-75">
+                    <div class="absolute inset-0 bg-gradient-to-t from-primary-950 via-primary-950/40 to-transparent opacity-90 flex flex-col justify-end p-6">
+                        <span class="text-accent-500 text-xs font-bold uppercase tracking-wider mb-1">مشاريع الإنشاء</span>
+                        <h3 class="text-xl font-bold text-white mb-1">بناء وتشطيب فيلا سكنية كاملة</h3>
+                        <p class="text-slate-300 text-sm font-light">تم التنفيذ من مرحلة الحفر وتأسيس القواعد حتى تسليم المفتاح.</p>
+                    </div>
+                </div>
+
+                <!-- المشروع الثاني -->
+                <div class="group relative overflow-hidden rounded-2xl bg-slate-900 shadow-md">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=600" alt="ترميم واجهة" class="w-full h-72 object-cover object-center group-hover:scale-110 transition-transform duration-500 opacity-90 group-hover:opacity-75">
+                    <div class="absolute inset-0 bg-gradient-to-t from-primary-950 via-primary-950/40 to-transparent opacity-90 flex flex-col justify-end p-6">
+                        <span class="text-accent-500 text-xs font-bold uppercase tracking-wider mb-1">التشطيبات الخارجية</span>
+                        <h3 class="text-xl font-bold text-white mb-1">تجديد وترميم واجهة عمارة تجارية</h3>
+                        <p class="text-slate-300 text-sm font-light">تطبيق دهانات البروفايل الحديثة وتركيب كسر الرخام الفاخر.</p>
+                    </div>
+                </div>
+
+                <!-- المشروع الثالث -->
+                <div class="group relative overflow-hidden rounded-2xl bg-slate-900 shadow-md">
+                    <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=600" alt="تشطيب داخلي" class="w-full h-72 object-cover object-center group-hover:scale-110 transition-transform duration-500 opacity-90 group-hover:opacity-75">
+                    <div class="absolute inset-0 bg-gradient-to-t from-primary-950 via-primary-950/40 to-transparent opacity-90 flex flex-col justify-end p-6">
+                        <span class="text-accent-500 text-xs font-bold uppercase tracking-wider mb-1">الديكور والدهانات</span>
+                        <h3 class="text-xl font-bold text-white mb-1">تشطيب داخلي لمجلس ضيافة فاخر</h3>
+                        <p class="text-slate-300 text-sm font-light">تركيب جبس بورد مع إضاءة مخفية حديثة ودهانات بديل الرخام.</p>
+                    </div>
+                </div>
+
+                <!-- :المشروع الرابع -->
+                <div class="group relative overflow-hidden rounded-2xl bg-slate-900 shadow-md">
+                    <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=600" alt="توسعة ملاحق" class="w-full h-72 object-cover object-center group-hover:scale-110 transition-transform duration-500 opacity-90 group-hover:opacity-75">
+                    <div class="absolute inset-0 bg-gradient-to-t from-primary-950 via-primary-950/40 to-transparent opacity-90 flex flex-col justify-end p-6">
+                        <span class="text-accent-500 text-xs font-bold uppercase tracking-wider mb-1">أعمال التوسعة والتطوير</span>
+                        <h3 class="text-xl font-bold text-white mb-1">بناء ملحق علوي مستقـل</h3>
+                        <p class="text-slate-300 text-sm font-light">إضافة ملحق مع غرفتين وحمام وصالة مع العزل الكامل والتشطيب المتناسق.</p>
+                    </div>
+                </div>
+
+                <!-- المشروع الخامس -->
+                <div class="group relative overflow-hidden rounded-2xl bg-slate-900 shadow-md">
+                    <img src="https://images.unsplash.com/photo-1581094288338-2314dddb7ece?q=80&w=600" alt="ترميم داخلي" class="w-full h-72 object-cover object-center group-hover:scale-110 transition-transform duration-500 opacity-90 group-hover:opacity-75">
+                    <div class="absolute inset-0 bg-gradient-to-t from-primary-950 via-primary-950/40 to-transparent opacity-90 flex flex-col justify-end p-6">
+                        <span class="text-accent-500 text-xs font-bold uppercase tracking-wider mb-1">الترميم والصيانة</span>
+                        <h3 class="text-xl font-bold text-white mb-1">معالجة هبوط أرضيات وترميم مطبخ</h3>
+                        <p class="text-slate-300 text-sm font-light">تغيير كامل لشبكة السباكة التالفة وإعادة صب وتأسيس الأرضيات والبورسلين.</p>
+                    </div>
+                </div>
+
+                <!-- المشروع السادس -->
+                <div class="group relative overflow-hidden rounded-2xl bg-slate-900 shadow-md">
+                    <img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?q=80&w=600" alt="بناء مستودعات" class="w-full h-72 object-cover object-center group-hover:scale-110 transition-transform duration-500 opacity-90 group-hover:opacity-75">
+                    <div class="absolute inset-0 bg-gradient-to-t from-primary-950 via-primary-950/40 to-transparent opacity-90 flex flex-col justify-end p-6">
+                        <span class="text-accent-500 text-xs font-bold uppercase tracking-wider mb-1">المقاولات الإنشائية</span>
+                        <h3 class="text-xl font-bold text-white mb-1">تأسيس مستودع وهناجر تجارية</h3>
+                        <p class="text-slate-300 text-sm font-light">صب الأرضيات الصناعية المجهزة وبناء القواعد والجدران الحاملة بدقة.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- نهاية قسم معرض الأعمال -->
+
+
+    <!-- ============================================= -->
+    <!-- بداية قسم تواصل معنا (Contact Section) -->
+    <!-- ============================================= -->
+    <section id="contact" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- عنوان قسم الاتصال -->
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-primary-950 mb-4 relative inline-block">
+                    تواصل معنا واطلب تسعيرة
+                    <span class="block w-16 h-1 bg-accent-500 mx-auto mt-3 rounded-full"></span>
+                </h2>
+                <p class="text-slate-600 font-medium text-sm sm:text-base mt-2">
+                    نحن جاهزون للإجابة على استفساراتكم وتقديم الاستشارات الفنية المجانية لخدمتكم فوراً.
+                </p>
+            </div>
+
+            <!-- تقسيم المساحة: قنوات الاتصال المباشر والنموذج الإلكتروني -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- العمود الأول: قنوات الاتصال السريع والمباشر (4 أجزاء من 12) -->
+                <div class="lg:col-span-5 space-y-6">
+                    
+                    <div class="bg-primary-950 text-white rounded-2xl p-8 shadow-xl relative overflow-hidden">
+                        <!-- لمسة تصميم خلفية ناعمة -->
+                        <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-accent-500/10 rounded-full blur-xl"></div>
+                        
+                        <h3 class="text-xl font-bold mb-6 text-accent-500 flex items-center gap-2">
+                            <i class="fa-solid fa-address-book"></i>بيانات الاتصال الفوري
+                        </h3>
+                        
+                        <p class="text-slate-300 text-sm leading-relaxed mb-8 font-light">
+                            اضغط مباشرة على الأزرار أدناه للاتصال الهاتفي الفوري أو بدء محادثة واتساب سريعة دون الحاجة لحفظ الرقم.
+                        </p>
+
+                        <!-- الأزرار المباشرة المطلوبة -->
+                        <div class="space-y-4">
+                            <!-- زر اتصال هاتفي مباشر -->
+                            <a href="tel:+966539167059" class="flex items-center justify-between w-full bg-white hover:bg-slate-100 text-primary-950 font-bold px-5 py-4 rounded-xl transition-all transform hover:-translate-y-0.5 group">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-10 h-10 rounded-lg bg-primary-100 text-primary-800 flex items-center justify-center text-lg group-hover:bg-accent-500 group-hover:text-slate-950 transition-colors">
+                                        <i class="fa-solid fa-phone-flip"></i>
+                                    </span>
+                                    <div class="text-right">
+                                        <span class="text-xs text-slate-500 block font-normal">اتصال هاتفي مباشر</span>
+                                        <span class="text-sm sm:text-base dir-ltr block">+966 53 916 7059</span>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-chevron-left text-slate-400 group-hover:text-primary-800 transition-colors"></i>
+                            </a>
+
+                            <!-- زر واتساب مباشر -->
+                            <a href="https://wa.me/966539167059" target="_blank" class="flex items-center justify-between w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-4 rounded-xl transition-all transform hover:-translate-y-0.5 group">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-10 h-10 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xl">
+                                        <i class="fa-brands fa-whatsapp"></i>
+                                    </span>
+                                    <div class="text-right">
+                                        <span class="text-xs text-emerald-200 block font-normal">محادثة واتساب فورية</span>
+                                        <span class="text-sm sm:text-base block">ابدأ المحادثة الآن</span>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-chevron-left text-emerald-200"></i>
+                            </a>
+                        </div>
+
+                        <!-- معلومات الموقع والعمل -->
+                        <div class="mt-8 pt-6 border-t border-slate-800 space-y-4 text-sm text-slate-300">
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-location-dot text-accent-500 mt-1"></i>
+                                <span>المملكة العربية السعودية (متاح لتنفيذ المشاريع والإشراف)</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-clock text-accent-500 mt-1"></i>
+                                <span>ساعات العمل: متواجدون على مدار الأسبوع لخدمتكم</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- العمود الثاني: نموذج التواصل الفعال (7 أجزاء من 12) -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100">
+                        <h3 class="text-xl font-bold text-primary-950 mb-6 flex items-center gap-2">
+                            <i class="fa-solid fa-envelope-open-text text-accent-500"></i>أرسل تفاصيل مشروعك
+                        </h3>
+
+                        <!-- نموذج الاتصال الفعال المربوط بالواتساب -->
+                        <form id="contactForm" class="space-y-5">
+                            
+                            <!-- حقل الاسم -->
+                            <div>
+                                <label for="name" class="block text-sm font-semibold text-slate-700 mb-2">الاسم الكريم *</label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400">
+                                        <i class="fa-solid fa-user"></i>
+                                    </div>
+                                    <input type="text" id="name" required class="block w-full pr-10 pl-3 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-accent-500 focus:bg-white transition-all text-sm sm:text-base text-slate-900" placeholder="اكتب اسمك الكامل">
+                                </div>
+                            </div>
+
+                            <!-- حقل الجوال -->
+                            <div>
+                                <label for="phone" class="block text-sm font-semibold text-slate-700 mb-2">رقم الجوال *</label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400">
+                                        <i class="fa-solid fa-phone"></i>
+                                    </div>
+                                    <input type="tel" id="phone" required class="block w-full pr-10 pl-3 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-accent-500 focus:bg-white transition-all text-sm sm:text-base text-slate-900 text-right dir-ltr" placeholder="05xxxxxxxx">
+                                </div>
+                            </div>
+
+                            <!-- حقل نوع الخدمة المطلوبة -->
+                            <div>
+                                <label for="service_type" class="block text-sm font-semibold text-slate-700 mb-2">نوع الخدمة المطلوبة</label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400">
+                                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                                    </div>
+                                    <select id="service_type" class="block w-full pr-10 pl-3 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-accent-500 focus:bg-white transition-all text-sm sm:text-base text-slate-900 appearance-none">
+                                        <option value="building">أعمال البناء والعظم</option>
+                                        <option value="renovation">الترميم والصيانة العامة</option>
+                                        <option value="finishing">التشطيبات الفاخرة والديكور</option>
+                                        <option value="insulation">أعمال العزل المتكامل</option>
+                                        <option value="other">خدمات مقاولات أخرى</option>
+                                    </select>
+                                    <!-- سهم منسدل مخصص للتوافق مع التنسيق -->
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                                        <i class="fa-solid fa-chevron-down text-xs"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- حقل تفاصيل المشروع -->
+                            <div>
+                                <label for="message" class="block text-sm font-semibold text-slate-700 mb-2">تفاصيل الطلب أو المشروع *</label>
+                                <textarea id="message" rows="4" required class="block w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-accent-500 focus:bg-white transition-all text-sm sm:text-base text-slate-900 placeholder:text-slate-400" placeholder="تحدث باختصار عن المساحة، الموقع، وطبيعة الأعمال المطلوبة..."></textarea>
+                            </div>
+
+                            <!-- زر إرسال النموذج -->
+                            <button type="submit" class="w-full bg-primary-950 hover:bg-primary-900 text-white font-bold py-3.5 px-6 rounded-xl transition-all duration-200 shadow-md transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane text-accent-500"></i>إرسال الطلب عبر واتساب
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- نهاية قسم تواصل معنا -->
+
+
+    <!-- ============================================= -->
+    <!-- بداية تذييل الموقع (Footer) -->
+    <!-- ============================================= -->
+    <footer class="bg-primary-950 text-white border-t border-slate-800 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-right">
+                
+                <!-- الشعار في التذييل -->
+                <div>
+                    <span class="font-extrabold text-lg block text-accent-500">المقاول المستقل</span>
+                    <p class="text-xs text-slate-400 mt-1 font-light">موقع شخصي لعرض خدمات المقاولات والإنشاءات والترميم بالمملكة</p>
+                </div>
+
+                <!-- روابط سريعة للموقع -->
+                <div class="flex items-center justify-center gap-6 text-sm text-slate-400 font-medium">
+                    <a href="#hero" class="hover:text-accent-500 transition-colors">الرئيسية</a>
+                    <a href="#services" class="hover:text-accent-500 transition-colors">خدماتنا</a>
+                    <a href="#portfolio" class="hover:text-accent-500 transition-colors">أعمالنا</a>
+                    <a href="#contact" class="hover:text-accent-500 transition-colors">تواصل معنا</a>
+                </div>
+
+                <!-- حقوق النشر والملكية -->
+                <div class="text-xs text-slate-500 font-light">
+                    &copy; 2026 المقاول المستقل. جميع الحقوق محفوظة.
+                </div>
+
+            </div>
+        </div>
+    </footer>
+    <!-- نهاية تذييل الموقع -->
+
+
+    <!-- ============================================= -->
+    <!-- البرمجة التفاعلية (JavaScript) -->
+    <!-- ============================================= -->
+    <script>
+        // التعامل مع فتح وإغلاق قائمة الجوال الهامبرغر
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            
+            // تغيير شكل الأيقونة عند الفتح والإغلاق
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.className = 'fa-solid fa-bars text-2xl';
+            } else {
+                menuIcon.className = 'fa-solid fa-xmark text-2xl';
+            }
+        });
+
+        // إغلاق قائمة الجوال تلقائياً عند الضغط على أي رابط داخلها لراحة المستخدم
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.className = 'fa-solid fa-bars text-2xl';
+            });
+        });
+
+        // التحكم في تأثير حركة تمرير وضغط شريط التنقل العلوي عند النزول لأسفل الصفحة
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-1', 'shadow-xl', 'bg-primary-950/95');
+                nav.classList.remove('h-20');
+            } else {
+                nav.classList.remove('py-1', 'shadow-xl', 'bg-primary-950/95');
+                nav.classList.add('h-20');
+            }
+        });
+
+        // معالجة إرسال النموذج وتحويله إلى رسالة واتساب مجهزة (الطريقة التفاعلية الفعالة)
+        const contactForm = document.getElementById('contactForm');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault(); // منع الصفحة من إعادة التحميل الافتراضية
+            
+            // سحب البيانات التي أدخلها العميل في الحقول
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const serviceSelect = document.getElementById('service_type');
+            const serviceText = serviceSelect.options[serviceSelect.selectedIndex].text;
+            const message = document.getElementById('message').value;
+
+            // رقم الواتساب الخاص بك
+            const whatsappNumber = "966539167059";
+
+            // تجهيز وتنسيق الرسالة التي ستصلك
+            const whatsappMessage = `*طلب تسعيرة جديد من موقعك الإلكتروني*%0A%0A` +
+                                    `👤 *الاسم:* ${name}%0A` +
+                                    `📱 *رقم الجوال:* ${phone}%0A` +
+                                    `🛠️ *الخدمة المطلوبة:* ${serviceText}%0A` +
+                                    `📝 *التفاصيل:* ${message}`;
+
+            // إنشاء رابط واتساب وفتح نافذة جديدة للتطبيق أو المتصفح
+            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
+            window.open(whatsappURL, '_blank');
+            
+            // تصفير النموذج بعد الإرسال
+            contactForm.reset();
+        });
+    </script>
+
+</body>
+</html>
